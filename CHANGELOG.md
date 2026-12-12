@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 - 2026-12-12
+
+- Make Dark terminal colors easier to distinguish with more vivid ANSI accents.
+- Share those accents across the VS Code, Ghostty, and Neovim terminals.
+
 ## 0.1.4 - 2026-11-05
 
 - Soften Dark backgrounds and foregrounds for reading comfort, with honey-gold and terracotta accents.

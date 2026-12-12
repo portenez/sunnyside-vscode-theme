@@ -1,7 +1,7 @@
 {
   "name": "sunnyside-theme",
   "publisher": "portenez",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "displayName": "Sunnyside",
   "icon": "images/icon.png",
   "description": "Warm light and dark themes with colorful syntax and Markdown highlighting.",
@@ -55,7 +55,7 @@
   },
   "overrides": {
     "@vscode/vsce": {
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.10"
     }
   }
 }
