@@ -16,7 +16,9 @@ Sunnyside Light uses warm paper (`#F8F2E8`) and dark brown text (`#332B23`). Its
 
 Sunnyside Dark uses warm charcoal (`#24211D`) with softened cream text (`#D2C8B9`) and muted accents. The lifted background and reduced foreground brightness aim to make long reading sessions more comfortable while preserving distinct syntax roles. Each variant defines its own editor, workbench, and integrated terminal colors.
 
-Dark emphasizes honey-gold (`#D8A044`) for keywords and H1, and terracotta coral (`#CF886C`) for constants and H6. A quieter violet (`#A59AB1`) supports types and H2 so the warm accents lead the palette. The softened background and body text stay unchanged. Ghostty uses the same accents in its ANSI palette.
+Dark emphasizes honey-gold (`#D8A044`) for keywords and H1, and terracotta coral (`#CF886C`) for constants and H6. A quieter violet (`#A59AB1`) supports types and H2 so the warm accents lead the palette.
+
+VS Code, Ghostty, and Neovim share Dark terminal accents chosen to make shell output and prompt colors easier to distinguish. For example, the prompt uses ANSI blue (`#5AAED6`), while editor functions use the softer syntax blue (`#92AFBA`).
 
 Keep syntax roles consistent across both themes while choosing foreground colors for each background. Review selections, search matches, diagnostics, and terminal output alongside ordinary source text. Contrast against the base editor background alone does not establish readability in every UI state.
 

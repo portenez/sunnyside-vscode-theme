@@ -23,10 +23,6 @@ local palettes = {
   search = "#E6C389",
   search_other = "#EFDCBB",
   bracket = "#E8D6B9",
-  red = "#BE3539",
-  green = "#2C702A",
-  yellow = "#A95500",
-  blue = "#1467AF",
   terminal = { "#332B23", "#BE3539", "#2C702A", "#A95500", "#1467AF", "#8844AC", "#007368", "#625344", "#746657", "#9C362D", "#405D28", "#805000", "#235F73", "#6C4687", "#226350", "#332B23" },
 },
   dark = {
@@ -51,11 +47,7 @@ local palettes = {
   search = "#77501D",
   search_other = "#604222",
   bracket = "#493721",
-  red = "#CF886C",
-  green = "#A5B58A",
-  yellow = "#D8A044",
-  blue = "#92AFBA",
-  terminal = { "#2D2923", "#CF886C", "#A5B58A", "#D8A044", "#92AFBA", "#A59AB1", "#8BB8AA", "#BFB5A6", "#A09688", "#DA9A7F", "#B6C59C", "#E0B26C", "#A5BFC8", "#B8ACC2", "#A0C7BA", "#D2C8B9" },
+  terminal = { "#2D2923", "#DC817B", "#9FBC75", "#D8A044", "#5AAED6", "#B89BCC", "#65BBA7", "#BFB5A6", "#A09688", "#E79890", "#B3CE88", "#E8B95C", "#7CC3E6", "#CBAEDC", "#86CFBB", "#D2C8B9" },
 },
 }
 
@@ -91,8 +83,8 @@ local groups = {
   TabLine = { fg = p.inactive, bg = p.panel },
   TabLineFill = { bg = p.panel }, TabLineSel = { fg = p.accent, bg = p.bg },
   Title = { fg = p.keyword, bold = true }, Directory = { fg = p.func },
-  MoreMsg = { fg = p.green }, Question = { fg = p.keyword },
-  ErrorMsg = { fg = p.red }, WarningMsg = { fg = p.yellow },
+  MoreMsg = { fg = p.string }, Question = { fg = p.keyword },
+  ErrorMsg = { fg = p.constant }, WarningMsg = { fg = p.keyword },
   Comment = { fg = p.comment, italic = true },
   Constant = { fg = p.constant }, String = { fg = p.string },
   Character = { link = 'String' }, Number = { link = 'Constant' },
@@ -106,14 +98,14 @@ local groups = {
   Structure = { link = 'Type' }, Typedef = { link = 'Type' },
   Special = { fg = p.property }, Delimiter = { fg = p.fg },
   Underlined = { fg = p.func, underline = true },
-  Ignore = { fg = p.comment }, Error = { fg = p.red, undercurl = true },
+  Ignore = { fg = p.comment }, Error = { fg = p.constant, undercurl = true },
   Todo = { fg = p.keyword, bg = p.line, bold = true },
-  Added = { fg = p.green }, Changed = { fg = p.blue }, Removed = { fg = p.red },
-  DiffAdd = { fg = p.green, bg = p.line },
-  DiffChange = { bg = p.line }, DiffText = { fg = p.yellow, bg = p.selection },
-  DiffDelete = { fg = p.red, bg = p.line },
-  SpellBad = { sp = p.red, undercurl = true },
-  SpellCap = { sp = p.blue, undercurl = true },
+  Added = { fg = p.string }, Changed = { fg = p.func }, Removed = { fg = p.constant },
+  DiffAdd = { fg = p.string, bg = p.line },
+  DiffChange = { bg = p.line }, DiffText = { fg = p.keyword, bg = p.selection },
+  DiffDelete = { fg = p.constant, bg = p.line },
+  SpellBad = { sp = p.constant, undercurl = true },
+  SpellCap = { sp = p.func, undercurl = true },
   SpellLocal = { sp = p.property, undercurl = true },
   SpellRare = { sp = p.type, undercurl = true },
   ['@variable'] = { fg = p.fg },
@@ -165,7 +157,7 @@ for i, color in ipairs({ p.keyword, p.type, p.func, p.property, p.string, p.cons
   groups['@markup.heading.' .. i] = { fg = color, bold = true }
   groups['markdownH' .. i] = { fg = color, bold = true }
 end
-for name, color in pairs({ Error = p.red, Warn = p.yellow, Info = p.blue, Hint = p.property, Ok = p.green }) do
+for name, color in pairs({ Error = p.constant, Warn = p.keyword, Info = p.func, Hint = p.property, Ok = p.string }) do
   groups['Diagnostic' .. name] = { fg = color }
   groups['DiagnosticSign' .. name] = { fg = color }
   groups['DiagnosticVirtualText' .. name] = { fg = color }

@@ -19,8 +19,6 @@ for (const variant of ['light', 'dark']) {
     inactive: c['tab.inactiveForeground'], search: c['editor.findMatchBackground'],
     search_other: c['editor.findMatchHighlightBackground'],
     bracket: c['editorBracketMatch.background'],
-    red: c['terminal.ansiRed'], green: c['terminal.ansiGreen'],
-    yellow: c['terminal.ansiYellow'], blue: c['terminal.ansiBlue'],
   };
   const names = ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White'];
   variants[variant].terminal = [...names, ...names.map(n => `Bright${n}`)].map(n => c[`terminal.ansi${n}`]);
@@ -66,8 +64,8 @@ local groups = {
   TabLine = { fg = p.inactive, bg = p.panel },
   TabLineFill = { bg = p.panel }, TabLineSel = { fg = p.accent, bg = p.bg },
   Title = { fg = p.keyword, bold = true }, Directory = { fg = p.func },
-  MoreMsg = { fg = p.green }, Question = { fg = p.keyword },
-  ErrorMsg = { fg = p.red }, WarningMsg = { fg = p.yellow },
+  MoreMsg = { fg = p.string }, Question = { fg = p.keyword },
+  ErrorMsg = { fg = p.constant }, WarningMsg = { fg = p.keyword },
   Comment = { fg = p.comment, italic = true },
   Constant = { fg = p.constant }, String = { fg = p.string },
   Character = { link = 'String' }, Number = { link = 'Constant' },
@@ -81,14 +79,14 @@ local groups = {
   Structure = { link = 'Type' }, Typedef = { link = 'Type' },
   Special = { fg = p.property }, Delimiter = { fg = p.fg },
   Underlined = { fg = p.func, underline = true },
-  Ignore = { fg = p.comment }, Error = { fg = p.red, undercurl = true },
+  Ignore = { fg = p.comment }, Error = { fg = p.constant, undercurl = true },
   Todo = { fg = p.keyword, bg = p.line, bold = true },
-  Added = { fg = p.green }, Changed = { fg = p.blue }, Removed = { fg = p.red },
-  DiffAdd = { fg = p.green, bg = p.line },
-  DiffChange = { bg = p.line }, DiffText = { fg = p.yellow, bg = p.selection },
-  DiffDelete = { fg = p.red, bg = p.line },
-  SpellBad = { sp = p.red, undercurl = true },
-  SpellCap = { sp = p.blue, undercurl = true },
+  Added = { fg = p.string }, Changed = { fg = p.func }, Removed = { fg = p.constant },
+  DiffAdd = { fg = p.string, bg = p.line },
+  DiffChange = { bg = p.line }, DiffText = { fg = p.keyword, bg = p.selection },
+  DiffDelete = { fg = p.constant, bg = p.line },
+  SpellBad = { sp = p.constant, undercurl = true },
+  SpellCap = { sp = p.func, undercurl = true },
   SpellLocal = { sp = p.property, undercurl = true },
   SpellRare = { sp = p.type, undercurl = true },
   ['@variable'] = { fg = p.fg },
@@ -140,7 +138,7 @@ for i, color in ipairs({ p.keyword, p.type, p.func, p.property, p.string, p.cons
   groups['@markup.heading.' .. i] = { fg = color, bold = true }
   groups['markdownH' .. i] = { fg = color, bold = true }
 end
-for name, color in pairs({ Error = p.red, Warn = p.yellow, Info = p.blue, Hint = p.property, Ok = p.green }) do
+for name, color in pairs({ Error = p.constant, Warn = p.keyword, Info = p.func, Hint = p.property, Ok = p.string }) do
   groups['Diagnostic' .. name] = { fg = color }
   groups['DiagnosticSign' .. name] = { fg = color }
   groups['DiagnosticVirtualText' .. name] = { fg = color }
