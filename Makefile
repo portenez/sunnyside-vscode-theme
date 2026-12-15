@@ -1,4 +1,4 @@
-.PHONY: setup check package ghostty-light ghostty-dark
+.PHONY: setup check package terminal-setup ghostty-light ghostty-dark
 setup:
 	npm ci
 check:
@@ -6,6 +6,9 @@ check:
 package:
 	mkdir -p dist
 	npm run package
+
+terminal-setup:
+	node scripts/terminal-setup.js $(if $(filter 1,$(APPLY)),--apply)
 
 # macOS previews use an isolated configuration and a shell without startup files.
 ghostty-light:

@@ -34,6 +34,8 @@ VS Code 1.90 or later is required. Fonts are not bundled; choose any editor font
 
 Matching Light and Dark themes are available in the [Ghostty directory](https://github.com/portenez/sunnyside-vscode-theme/tree/main/ghostty), with installation and automatic appearance switching instructions.
 
+To install both Ghostty themes and a matching Starship prompt, see the [terminal setup guide](https://github.com/portenez/sunnyside-vscode-theme/tree/main/starship).
+
 ## Neovim
 
 Matching Light and Dark colorschemes are available in the [Neovim directory](https://github.com/portenez/sunnyside-vscode-theme/tree/main/neovim), with installation and isolated preview instructions. Includes Tree-sitter, LSP, Markdown, and terminal colors.

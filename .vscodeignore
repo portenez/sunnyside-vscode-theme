@@ -5,6 +5,7 @@ test/**
 docs/**
 ghostty/**
 neovim/**
+starship/**
 samples/**
 dist/**
 AGENTS.md
